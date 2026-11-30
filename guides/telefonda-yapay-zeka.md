@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: Circle to Search'ün Türkçe adı (Seçerek Arat) ve açılışı Google'ın Türkçe sayfasına göre düzeltildi, Kısaca kısaltıldı, başlıklar soru biçimine çevrildi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

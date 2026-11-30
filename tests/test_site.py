@@ -680,3 +680,77 @@ class JobToolTests(unittest.TestCase):
         self.assertNotIn("rehber:", out)
         self.assertIn("/rehber/b/#c", out)
         self.assertNotIn("```sablon", out)
+
+
+class AdsTests(unittest.TestCase):
+    """Konsey kararı (30 Kasım 2026): reklam yalnız izinle, sınırlı rehberde; kapalıyken iz bırakmaz."""
+    ON = {"enabled": True, "client": "ca-pub-1234567890123456", "slot": "1234567890",
+          "transfer_basis": "Test dayanağı."}
+
+    def _guides_dir(self, d, ads_line="ads: true", slug_extra=""):
+        gd = Path(d) / "guides"
+        gd.mkdir()
+        for f in (ROOT / "tests" / "fixtures" / "guides").glob("*.md"):
+            text = f.read_text(encoding="utf-8")
+            if f.name == "ornek-yayinda.md":
+                text = text.replace("stage: hazir\n", f"stage: hazir\n{ads_line}\n{slug_extra}", 1)
+            (gd / f.name).write_text(text, encoding="utf-8")
+        return gd
+
+    def _build(self, d, cfg, gd):
+        with mock.patch.object(G, "GUIDES_DIR", gd), mock.patch.object(C, "load_config", return_value=cfg):
+            return build.build(preview=False, demo=False, out_dir=Path(d) / "dist")
+
+    def test_disabled_leaves_no_trace(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = self._build(d, CFG, self._guides_dir(d))
+            self.assertFalse((out / "ads.txt").exists())
+            for page in out.rglob("*.html"):
+                text = page.read_text(encoding="utf-8")
+                for needle in ("googlesyndication", "adsbygoogle", "reklam-izni", "Reklam tercihleri"):
+                    self.assertNotIn(needle, text, page.name)
+            self.assertIn("Bu site çerez kullanmaz", (out / "index.html").read_text(encoding="utf-8"))
+
+    def test_enabled_requires_consent_and_limits_slots(self):
+        cfg = json.loads(json.dumps(CFG))
+        cfg["ads"] = dict(self.ON)
+        with tempfile.TemporaryDirectory() as d:
+            out = self._build(d, cfg, self._guides_dir(d))
+            self.assertEqual((out / "ads.txt").read_text(), "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n")
+            guide = (out / "rehber" / "ornek-yayinda" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(guide.count('class="adsbygoogle"'), 1)
+            self.assertIn('<span class="ad-label">Reklam</span>', guide)
+            self.assertIn("requestNonPersonalizedAds=1", guide)
+            index = (out / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("Bu site çerez kullanmaz", index)  # vaat reklamla birlikte değişir
+            self.assertIn('id="reklam"', index)
+            self.assertIn("Test dayanağı.", index)
+            self.assertNotIn('class="adsbygoogle"', index)  # ana sayfada reklam yok
+            for page in out.rglob("*.html"):
+                text = page.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"<script[^>]+src=", page.name)  # izinden önce dış betik yok
+                self.assertNotIn("<iframe", text, page.name)
+                if "http-equiv=\"refresh\"" not in text:  # kısa adres yönlendirmeleri hariç
+                    self.assertIn("Reklam tercihleri", text, page.name)
+
+    def test_blocked_guide_cannot_carry_ads(self):
+        with tempfile.TemporaryDirectory() as d:
+            gd = self._guides_dir(d, slug_extra="topic: guvenlik\n")
+            with self.assertRaises(ValueError):
+                self._build(d, CFG, gd)
+
+    def test_missing_settings_stop_build(self):
+        for key in ("client", "slot", "transfer_basis"):
+            cfg = json.loads(json.dumps(CFG))
+            cfg["ads"] = dict(self.ON, **{key: None})
+            with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
+                self._build(d, cfg, self._guides_dir(d))
+
+    def test_real_guides_respect_blocklist_and_home_has_no_title(self):
+        import ads as ADS
+        guides, _ = G.load(CFG, include_drafts=True)
+        ADS.check_guides(guides)
+        self.assertTrue(any(g["ads"] for g in guides))
+        home = (ROOT / "src" / "home.html").read_text(encoding="utf-8")
+        for phrase in ("Avukatım", "avukat + yazılımcı", "avukat gözüyle"):
+            self.assertNotIn(phrase, home)

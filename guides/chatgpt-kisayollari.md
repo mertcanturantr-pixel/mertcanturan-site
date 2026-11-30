@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İskeletten tam rehbere çevrildi; masaüstü uygulaması kısayolları resmî listeden alındı; 2026-11-16 dört rollü denetim: tablo resmî listeyle yeniden karşılaştırıldı, Chat/Work/Codex geçişi eklendi, geçici sohbet saklama süresi, Kısaca paragrafı ve iç bağlantılar eklendi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

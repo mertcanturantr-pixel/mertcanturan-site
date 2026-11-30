@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İskeletten tam rehbere çevrildi; Office kısayolları Microsoft destek ve Insider duyurularından alındı; 2026-11-16 dört rollü denetim: kısayollar Microsoft destek sayfasıyla yeniden doğrulandı, iş hesaplarında 15 Nisan 2026 lisans değişikliği eklendi, Kısaca paragrafı ve soru başlıkları.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

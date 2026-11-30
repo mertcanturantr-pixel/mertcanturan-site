@@ -591,3 +591,16 @@ main:focus{outline:none}
   .prose h2,.job .jt,.jt-result,.job-sec{scroll-margin-top:120px}
 }
 @media print{.top .menu,.guide-tools{display:none}}
+
+/* reklam (yalnız config ads.enabled ve ziyaretçi izniyle; alan izin yoksa hiç görünmez) */
+.ad{display:none}
+.ads-on .ad{display:block;max-width:760px;margin:28px auto 8px;padding:10px 12px 12px;border:1px dashed var(--line);border-radius:14px;min-height:300px}
+.ad-label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.ad ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--white);border-top:2px solid var(--ink);box-shadow:0 -6px 0 rgba(22,34,79,.08);padding:14px 0}
+.consent[hidden]{display:none}
+.consent p{margin:0 0 10px;font-size:15px;line-height:1.45;max-width:760px}
+.consent-actions{display:flex;flex-wrap:wrap;gap:10px}
+.consent-btn{font:inherit;font-size:15px;font-weight:650;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;min-width:190px}
+.consent-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{.ad,.consent{display:none!important}}

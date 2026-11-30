@@ -23,6 +23,7 @@ import common as C  # noqa: E402
 import guides as G  # noqa: E402
 import repos as R  # noqa: E402
 import meslek as M  # noqa: E402
+import ads as ADS  # noqa: E402
 
 SRC = C.ROOT / "src"
 DIST = C.ROOT / "dist"
@@ -340,7 +341,7 @@ def guide_title_tag(g: dict) -> str:
 
 def render_guide_page(g: dict, links: Links, email: str, related: list[dict], video_item: dict | None,
                       money_href: str | None = None, subscribe_url: str | None = None,
-                      job_href: str | None = None) -> str:
+                      job_href: str | None = None, ad_slot: str = "") -> str:
     video = ""
     if g.get("video"):
         thumb = ""
@@ -402,7 +403,7 @@ def render_guide_page(g: dict, links: Links, email: str, related: list[dict], vi
     {toc}
     <div class="prose">{g["html"]}</div>
   </div>
-  <footer class="guide-end">
+  {ad_slot}<footer class="guide-end">
     <details class="changes"><summary>Değişiklik geçmişi</summary><ul>{changes}</ul></details>
     <p class="doc-note">Bu rehber genel bilgilendirme amaçlıdır; avukatlık hizmeti ya da kişiye özel hukuki danışmanlık değildir. Araçların ayarları ve kuralları değişebilir; bu yüzden son kontrol tarihine bak. Bir hata gördüysen <a href="mailto:{e(email)}?subject={subj}">bana yaz</a>, düzelteyim.</p>
     {money}{sub}{rel}
@@ -751,6 +752,10 @@ def page(layout: str, cfg: dict, links: Links, *, title: str, description: str, 
         "{{youtube_url}}": e(yt), "{{social}}": social, "{{email}}": e(cfg["contact_email"]),
         "{{year}}": str(datetime.now(C.TZ).year), "{{scripts}}": scripts, "{{banner}}": banner,
         "{{follow}}": render_follow(cfg), "{{nav_js}}": NAV_JS, "{{head_extra}}": head_extra,
+        "{{ads_head}}": ADS.head_js() if ADS.enabled(cfg) else "",
+        "{{consent}}": ADS.consent_html(links.home + "#reklam") if ADS.enabled(cfg) else "",
+        "{{ads_footer}}": ADS.footer_link() if ADS.enabled(cfg) else "",
+        "{{ads_js}}": ("<script>\n" + ADS.loader_js(cfg) + "\n</script>\n") if ADS.enabled(cfg) else "",
     }
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -774,7 +779,9 @@ def build(preview: bool = False, demo: bool = False, out_dir: Path = DIST) -> Pa
         banner = ('<div class="preview-bar">Önizleme: Videolar ve Instagram/TikTok bağlantıları örnektir. '
                   'Archor cümleleri canlı sitede ayarla açılır.</div>\n')
     content = json.loads(content_path.read_text(encoding="utf-8")) if content_path.exists() else {"platforms": {}}
+    ADS.validate_config(cfg)
     all_guides, warnings = G.load(cfg, include_drafts=True)
+    ADS.check_guides(all_guides)
     guides = [g for g in all_guides if preview or not g["draft"]]
     unpublished = {g["slug"] for g in all_guides if g not in guides}
     for w in warnings:
@@ -824,6 +831,7 @@ def build(preview: bool = False, demo: bool = False, out_dir: Path = DIST) -> Pa
     archor_collab, archor_about = render_archor(cfg)
     main = main.replace("{{archor_collab}}", archor_collab).replace("{{archor_about}}", archor_about)
     main = main.replace("{{email}}", e(cfg["contact_email"]))
+    main = main.replace("{{privacy_lead}}", ADS.privacy_lead(cfg)).replace("{{privacy_ads}}", ADS.privacy_ads(cfg))
     main = main.replace("{{money_home}}", (M.home_cta(L0.page(M.JOB_PATH), len(M.available(job_data, guides)))
                                            if has_job else "")
                         + (money_home(L0.page(G.MONEY_PATH), len(money_rows)) if has_money else ""))
@@ -875,7 +883,8 @@ def build(preview: bool = False, demo: bool = False, out_dir: Path = DIST) -> Pa
         body = render_guide_page(g, L2, email, others[:3], by_url.get(g.get("video", "")),
                                  L2.page(G.MONEY_PATH) if has_money else None,
                                  cfg["platforms"]["youtube"].get("profile_url"),
-                                 L2.page(M.JOB_PATH) if has_job and g["slug"] in job_guides else None)
+                                 L2.page(M.JOB_PATH) if has_job and g["slug"] in job_guides else None,
+                                 ADS.slot_html(cfg) if ADS.wants_slot(g, cfg) else "")
         body = resolve_internal(body, L2, {o["slug"]: {sid for sid, _ in o["toc"]} for o in all_guides},
                                 g["slug"] + ".md", unpublished)
         robots = '<meta name="robots" content="noindex">' if g.get("draft") else ""
@@ -973,6 +982,8 @@ def build(preview: bool = False, demo: bool = False, out_dir: Path = DIST) -> Pa
             f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n',
             encoding="utf-8")
         (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+        if ADS.enabled(cfg):
+            (out_dir / "ads.txt").write_text(ADS.ads_txt(cfg), encoding="utf-8")
         if cfg.get("custom_domain"):
             (out_dir / "CNAME").write_text(cfg["custom_domain"] + "\n", encoding="utf-8")
     return out_dir

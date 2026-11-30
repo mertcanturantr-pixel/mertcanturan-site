@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: Kısaca, anahtar kelimeler ve bölüm adresleri eklendi, tüketici arabuluculuğu eklendi, başlıklar soru biçimine çevrildi, iç bağlantılar artırıldı.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

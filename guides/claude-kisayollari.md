@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İskeletten tam rehbere çevrildi; hızlı giriş Anthropic yardım sayfasından doğrulandı; 2026-11-16 dört rollü denetim: Kısaca eklendi, konuşma tanıma izni ve ayar adları yardım sayfasına göre düzeltildi, iç bağlantılar artırıldı.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

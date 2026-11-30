@@ -19,11 +19,11 @@
 {{head_extra}}
 <link rel="preload" href="{{root}}fonts/brico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}site.css">
-<script>document.documentElement.className="js"</script>
+<script>var d=document.documentElement;d.className=d.className.replace("no-js","js");{{ads_head}}</script>
 </head>
 <body>
 <a class="skip" href="#ust">İçeriğe geç</a>
-{{banner}}<header class="top">
+{{consent}}{{banner}}<header class="top">
   <div class="wrap">
     <a class="mark" href="{{home}}#ust" aria-label="Mertcan Turan, ana sayfa">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#16224F"/><path d="M8.5 15.5l4.2 4.2L21.5 10" fill="none" stroke="#FFE04A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -45,12 +45,12 @@
 <footer>
   <div class="wrap">
     <span>© {{year}} · İletişim: Mertcan Turan, Erzene Mah. Kazım Karabekir Cad. Asil Öztürk İş Merkezi No:5/1 K:7 D:701 Bornova/İzmir, Tel: 0530 117 28 77 · Yer sağlayıcı: GitHub, Inc. (GitHub Pages)</span>
-    <span>{{social}}<a href="mailto:{{email}}">{{email}}</a> &nbsp;|&nbsp; <a href="{{home}}#gizlilik">Gizlilik</a></span>
+    <span>{{social}}<a href="mailto:{{email}}">{{email}}</a> &nbsp;|&nbsp; <a href="{{home}}#gizlilik">Gizlilik</a>{{ads_footer}}</span>
   </div>
 </footer>
 <script>
 {{nav_js}}
 </script>
 {{scripts}}
-</body>
+{{ads_js}}</body>
 </html>

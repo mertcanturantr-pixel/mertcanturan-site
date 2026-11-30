@@ -15,6 +15,7 @@ change: 2026-11-16 İlk sürüm.
 change: 2026-11-16 dört rollü denetim: stillerin becerilere taşınması, Research'ün ücretli planlarda olduğu, gizlilik ayarının adı ve iç bağlantılar eklendi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

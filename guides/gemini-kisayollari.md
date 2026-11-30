@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İskeletten tam rehbere çevrildi; Chrome kısayolları Google yardım sayfasından doğrulandı; 2026-11-16 dört rollü denetim: Chrome'da Gemini'nin Türkiye'de açık olmadığı, seçim modu kısayolu ve iPhone Eylem düğmesi eklendi; 2026-11-16 Mertcan'ın kararıyla odak Türkiye'de çalışan kısayollara kaydırıldı, Chrome bölümü sona alındı.
 video:
 video_title:
+ads: true
 draft: true
 ---
 Gemini'nin kısayolları tek bir uygulamada değil, Google'ın farklı ürünlerine dağılmış durumda. Türkiye'den bugün işe yarayan ikisi şunlar: Chrome'un adres çubuğuna **@gemini** yazıp doğrudan soru sormak ve telefonda Gemini'yi tek tuşla açmak. İnternette en çok anlatılan **Alt + G** ise Chrome'a gömülü Gemini'ye ait ve bu özellik Kasım 2026 itibarıyla Türkiye'de açık değil.

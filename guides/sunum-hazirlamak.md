@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: Copilot lisans durumu (Nisan 2026) ve Gemini Notebook slayt özelliği eklendi, yazım hatası düzeltildi, başlıklar soru biçimine çevrildi, iç bağlantılar artırıldı.
 video:
 video_title:
+ads: true
 draft: false
 ---
 

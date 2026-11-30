@@ -27,6 +27,7 @@ Son güncelleme: 2026-11-30
 | `scripts/meslek.py` | `/meslegine-gore-yapay-zeka/` aracı: veriyi okur, yalnız yayındaki rehberlere bağlı işleri bırakır (meslek başına ≥3 iş, sayfa için ≥4 meslek), statik HTML + soru-cevap JS; ağ isteği ve kayıt yok |
 | `scripts/repos.py` | `repos/*.md` GitHub depo sayfalarını okur ve doğrular (lisans, arşiv, zorunlu bölümler, 90 gün eskime); JSON-LD |
 | `scripts/repo_meta.py` | CI'da GitHub API'den yıldız, lisans, arşiv durumunu çekip `data/repos_meta.json`'a yazar; lisans değişirse derleme durur |
+| `scripts/ads.py` | Reklam altyapısı: `config.json` → `ads` kapalıyken iz bırakmaz; açıkken izin bandı, izinden sonra tembel AdSense yükleyici (kişiselleştirilmemiş), rehber sonunda tek alan, `ads.txt`, gizlilik metni. Yasaklı rehberler `BLOCKED_SLUGS/TOPICS/TYPES` |
 | `scripts/plan_check.py` | Her video için rehberin videodan 1 gün önce yayında olup olmadığını kontrol eder (çıkış 1 geç, 2 eksik) |
 | `scripts/tiktok_auth.py` | TikTok için yerel tek seferlik yetkilendirme |
 
@@ -63,6 +64,7 @@ Son güncelleme: 2026-11-30
 | Rehber listesi başındaki "buradan başla" kutusu | `build.py` → `START_GUIDES`, `render_guide_index()` |
 | Yapay zekâ aramaları için tam metin | `guides.py` → `llms_full()` → `/llms-full.txt` (yalnız yayındaki rehberler) |
 | GitHub depoları | `repos/<slug>.md` (`repos/_SABLON.md`), `build.py` → `render_repo_index()`, `render_repo_page()` |
+| Reklam (açma, alan, izin bandı, gizlilik metni) | `config.json` → `ads` (enabled, client, slot, transfer_basis); rehberde `ads: true`; `scripts/ads.py`; test `AdsTests` |
 | Video akışı ve kartlar | `build.py` → `render_feed()`, `render_card()`; veri `feeds.py` |
 
 ## 6. Bilinen tuzaklar
@@ -75,6 +77,7 @@ Son güncelleme: 2026-11-30
 - `sablonlar`, `feed` ve `github` rehber adresi olarak kullanılamaz.
 - `kontrol-listesi` rehberi 16 Kasım'da `yapay-zeka-cevabini-kontrol-etmek` adresine taşındı; `kontrol-listesi` artık yalnız bir rehber türü (`type`).
 - Kırmızı çizgi taraması (`RED_LINE_RE`) karnenin bütün alanlarına uygulanır; "Bunun yerine" alanında bile kripto, borsa, bahis geçemez.
+- Reklam açmak için `ads.client`, `ads.slot` ve `ads.transfer_basis` (KVKK m.9 dayanağı) dolu olmalı; biri boşsa derleme durur. Sağlık, hukuk, güvenlik, eğitim, para ve karşılaştırma rehberine `ads: true` yazılırsa derleme durur.
 - Reklam etiketi listesi `common.py` → `_AD_TAGS`; `#tanıtım` 1 Ağustos 2026 kuralı için eklendi.
 - Para kazanma sayfası en az `money_page_min` karne ve en az bir olumlu karar yoksa hiç üretilmez; bağlantıları da kaybolur. Aynı yöntemin iki karnesi derlemeyi durdurur.
 - `--demo` örnek karneleri yalnız önizlemede kullanır; canlı derlemede `--demo` reddedilir.

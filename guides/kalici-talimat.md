@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: doğrulanamayan 5.000 karakter iddiası çıkarıldı, menü yolları ve Gemini kişisel talimat alanı resmî kaynakla güncellendi, örnek talimat ve çıktı eklendi, SAHA notu düzeltildi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

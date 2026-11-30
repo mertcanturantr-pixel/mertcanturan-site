@@ -139,6 +139,7 @@ def load(cfg: dict, include_drafts: bool = False, today: date | None = None) -> 
         meta["draft"] = meta.get("draft", "false").lower() == "true"
         meta["stage"] = meta.get("stage", "hazir")
         meta["topic"] = meta.get("topic") or "diger"
+        meta["ads"] = meta.get("ads", "false").lower() == "true"
         if meta["draft"] and not include_drafts:
             continue
         meta["audience"] = [a.strip() for a in meta.get("audience", "").split(",") if a.strip()]
@@ -433,8 +434,8 @@ def site_json_ld(cfg: dict) -> str:
         {"@context": "https://schema.org", "@type": "WebSite", "@id": base + "/#site", "url": base + "/",
          "name": "Mertcan Turan", "inLanguage": "tr", "publisher": {"@id": base + "/#kisi"}},
         {"@context": "https://schema.org", "@type": "Person", "@id": base + "/#kisi", "name": "Mertcan Turan",
-         "url": base + "/", "jobTitle": ["Avukat", "Yazılım geliştirici"],
-         "description": "Yapay zekâ araçlarını gerçek işlerde test eden içerik üreticisi; avukat ve yazılım geliştirici.",
+         "url": base + "/", "jobTitle": "Yazılım geliştirici",
+         "description": "Yapay zekâ araçlarını gerçek işlerde test eden içerik üreticisi ve yazılım geliştirici.",
          "knowsAbout": ["Yapay zekâ", "Yazılım geliştirme"], "sameAs": same},
     ])
 

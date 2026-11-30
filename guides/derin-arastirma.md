@@ -15,6 +15,7 @@ change: 2026-11-16 İlk sürüm.
 change: 2026-11-16 dört rollü denetim: Claude Research'ün yalnızca ücretli planlarda olduğu ve Gemini'nin ücretsiz plandaki durumu düzeltildi, kaynaklar ve iç bağlantılar eklendi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

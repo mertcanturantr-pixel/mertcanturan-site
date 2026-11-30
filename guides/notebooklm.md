@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: Gemini Notebook adı ve tarihi (16 Temmuz 2026) doğrulandı, adres bilgisi düzeltildi, plan sınırları ve 5 saatlik kullanım sınırı, gizlilik ifadesi resmî sayfaya göre güncellendi, kaynaklar eklendi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

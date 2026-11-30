@@ -16,6 +16,7 @@ change: 2026-11-16 Açılış ve örnekler yeniden yazıldı; şablon metindeki 
 change: 2026-11-16 dört rollü denetim: Kısaca paragrafı, soru biçimli başlıklar, belge içindeki gizli talimat uyarısı, dürüst sınır bölümü ve iç bağlantılar eklendi.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

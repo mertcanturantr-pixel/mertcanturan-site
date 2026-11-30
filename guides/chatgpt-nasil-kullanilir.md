@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: Kısaca eklendi, ayar menü yolu OpenAI yardım sayfasına göre düzeltildi, sesli sohbet çelişkisi giderildi, iç bağlantılar
 video:
 video_title:
+ads: true
 draft: true
 ---
 

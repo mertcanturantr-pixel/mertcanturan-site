@@ -33,5 +33,11 @@
     "show": false,
     "url": null
   },
-  "money_page_min": 3
+  "money_page_min": 3,
+  "ads": {
+    "enabled": false,
+    "client": null,
+    "slot": null,
+    "transfer_basis": null
+  }
 }

@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: anahtar kelimeler, Kısaca ve sık hatalar eklendi, başlıklar soru biçimine çevrildi, doğrulanamayan Microsoft bağlantısı çıkarıldı, iç bağlantılar artırıldı.
 video:
 video_title:
+ads: true
 draft: true
 ---
 

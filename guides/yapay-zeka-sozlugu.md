@@ -15,6 +15,7 @@ change: 2026-11-16 İlk sürüm.
 change: 2026-11-16 dört rollü denetim: başlıktaki 30 terim sayısı tutsun diye komut enjeksiyonu eklendi, Kısaca paragrafı, açık ağırlık ile açık kaynak farkı ve iç bağlantılar.
 video:
 video_title:
+ads: true
 draft: false
 ---
 

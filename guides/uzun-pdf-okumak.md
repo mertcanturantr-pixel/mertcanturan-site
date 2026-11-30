@@ -14,6 +14,7 @@ checked: 2026-11-16
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: başlıklar soru biçimine çevrildi, araç tablosuna tarih bağlamı ve iç bağlantılar eklendi.
 video:
 video_title:
+ads: true
 draft: false
 ---
 

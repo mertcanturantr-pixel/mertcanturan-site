@@ -14,6 +14,7 @@ checked: 2026-11-25
 change: 2026-11-16 İlk sürüm; 2026-11-16 dört rollü denetim: TCK 133 anlatımı fıkralara göre netleştirildi, KVKK aydınlatma yükümlülüğü ve çalışan rızası notu, örnek özet çıktısı ve iç bağlantılar eklendi.; 2026-11-25 hukuki doğrulama: TCK 133'ün yüz yüze ve çevrim içi toplantıya uygulanışı Yargıtay kararlarına göre netleştirildi
 video:
 video_title:
+ads: true
 draft: false
 ---
 

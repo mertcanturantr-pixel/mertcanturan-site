@@ -100,7 +100,7 @@ Hızlı bir ikinci görüş için soruyu başka bir yapay zekâya sor. Cevaplar 
 
 ## Neyi kontrol ettiğini neden not almalısın? {#not-al}
 
-Cevabı kullandıktan sonra hangi bilgiyi hangi kaynaktan doğruladığını iki satırla yaz. Ödevse kaynakçana, iş belgesiyse bir nota. Sonradan "bunu nereden buldun?" diye sorulduğunda elinde dayanak olur. Bir avukat olarak söyleyeyim: "Kontrol ettim" demek yetmez, neyi nereden kontrol ettiğini gösterebilmen gerekir. İki satırlık not bunun için yeter.
+Cevabı kullandıktan sonra hangi bilgiyi hangi kaynaktan doğruladığını iki satırla yaz. Ödevse kaynakçana, iş belgesiyse bir nota. Sonradan "bunu nereden buldun?" diye sorulduğunda elinde dayanak olur. Şunu unutma: "Kontrol ettim" demek yetmez, neyi nereden kontrol ettiğini gösterebilmen gerekir. İki satırlık not bunun için yeter.
 
 ## Göndermeden önce hızlı liste {#hizli-liste}
 
