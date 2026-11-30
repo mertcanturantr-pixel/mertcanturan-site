@@ -126,6 +126,24 @@
       "date": "2027-01-01",
       "title": "Kaçırınca suçlamayan alışkanlık takibi",
       "guide": "claude-ile-uygulama-yapmak"
+    },
+    {
+      "code": "D1",
+      "date": "2026-12-14",
+      "title": "Claude'u kendi beslenme koçun yap",
+      "guide": "claude-beslenme-kocu"
+    },
+    {
+      "code": "D2",
+      "date": "2027-01-04",
+      "title": "Kalori açığın kaç olmalı? Claude'a hesaplat, ama bu sınırla",
+      "guide": "claude-beslenme-kocu"
+    },
+    {
+      "code": "D3",
+      "date": "2026-12-28",
+      "title": "Diyetisyeninin listesini Claude'la telefonuna hatırlatma yap",
+      "guide": "claude-beslenme-kocu"
     }
   ]
 }

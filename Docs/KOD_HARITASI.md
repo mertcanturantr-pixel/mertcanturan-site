@@ -1,6 +1,6 @@
 # Kod haritası · mertcanturan.com
 
-Son güncelleme: 2026-11-27 (depo: github.com/mertcanturantr-pixel/mertcanturan-site). Rehberler, meslek aracı, kısa adresler, llms-full.txt.
+Son güncelleme: 2026-11-30
 
 ## 1. Kök düzen
 
