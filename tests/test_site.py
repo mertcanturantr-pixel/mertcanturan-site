@@ -707,7 +707,7 @@ class AdsTests(unittest.TestCase):
             self.assertFalse((out / "ads.txt").exists())
             for page in out.rglob("*.html"):
                 text = page.read_text(encoding="utf-8")
-                for needle in ("googlesyndication", "adsbygoogle", "reklam-izni", "Reklam tercihleri"):
+                for needle in ("googlesyndication", "adsbygoogle", "reklam-izni", "Çerez tercihleri"):
                     self.assertNotIn(needle, text, page.name)
             self.assertIn("Bu site çerez kullanmaz", (out / "index.html").read_text(encoding="utf-8"))
 
@@ -726,12 +726,14 @@ class AdsTests(unittest.TestCase):
             self.assertIn('id="reklam"', index)
             self.assertIn("Test dayanağı.", index)
             self.assertNotIn('class="adsbygoogle"', index)  # ana sayfada reklam yok
+            self.assertIn("Çerezsiz devam et", guide)
+            self.assertNotIn("Reklamsız", guide)  # kimseye reklamsızlık vaat edilmez
             for page in out.rglob("*.html"):
                 text = page.read_text(encoding="utf-8")
                 self.assertNotRegex(text, r"<script[^>]+src=", page.name)  # izinden önce dış betik yok
                 self.assertNotIn("<iframe", text, page.name)
                 if "http-equiv=\"refresh\"" not in text:  # kısa adres yönlendirmeleri hariç
-                    self.assertIn("Reklam tercihleri", text, page.name)
+                    self.assertIn("Çerez tercihleri", text, page.name)
 
     def test_blocked_guide_cannot_carry_ads(self):
         with tempfile.TemporaryDirectory() as d:

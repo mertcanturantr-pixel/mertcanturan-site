@@ -2,7 +2,7 @@
 
 Kurallar:
 - `config.json` → `ads.enabled` false ise çıktıda reklama ait hiçbir iz kalmaz (bant, betik, ads.txt, alan).
-- Açıkken ziyaretçi "Reklamlara izin ver" demeden Google'a hiçbir istek gitmez; betik yalnız izinden sonra,
+- Açıkken ziyaretçi "Çerezlere izin ver" demeden Google'a hiçbir istek gitmez; betik yalnız izinden sonra,
   reklam alanı ekrana yaklaşınca eklenir. Reklamlar kişiselleştirilmemiş istenir (requestNonPersonalizedAds=1).
 - Reklam yalnız ön bilgisinde `ads: true` yazan rehberde, içeriğin sonunda tek alan olarak çıkar.
 - Sağlık, hukuk, çocuk ve öğrenci, mağdur ve güvenlik, para ve karşılaştırma rehberlerinde reklam yasak;
@@ -91,16 +91,17 @@ def head_js() -> str:
 
 
 def consent_html(privacy_href: str) -> str:
-    return (f'<div class="consent" id="reklam-izni" role="region" aria-label="Reklam izni" hidden>'
-            '<div class="wrap"><p>Bazı rehberlerin sonunda Google reklamı gösteriyorum. Reklam için Google çerez kullanır '
-            've IP adresin yurt dışına, Google\'a gider. İzin vermezsen reklam kodu hiç yüklenmez, reklamsız okursun. '
+    return (f'<div class="consent" id="reklam-izni" role="region" aria-label="Çerez izni" hidden>'
+            '<div class="wrap"><p>Bu sayfanın sonunda Google reklamı gösterebilmem için Google\'ın çerez kullanmasına '
+            'izin vermen gerekiyor. Reklam sana göre seçilmez. İzin verirsen Google çerez kullanır ve IP adresin yurt '
+            'dışına, Google\'a gider. İzin vermezsen Google\'a hiçbir şey gönderilmez. '
             f'<a href="{e(privacy_href)}">Ayrıntılar</a></p>'
-            '<div class="consent-actions"><button type="button" class="consent-btn" data-consent="hayir">Reklamsız devam et</button>'
-            '<button type="button" class="consent-btn" data-consent="evet">Reklamlara izin ver</button></div></div></div>\n')
+            '<div class="consent-actions"><button type="button" class="consent-btn" data-consent="hayir">Çerezsiz devam et</button>'
+            '<button type="button" class="consent-btn" data-consent="evet">Çerezlere izin ver</button></div></div></div>\n')
 
 
 def footer_link() -> str:
-    return ' &nbsp;|&nbsp; <a href="#reklam-izni" data-consent-open>Reklam tercihleri</a>'
+    return ' &nbsp;|&nbsp; <a href="#reklam-izni" data-consent-open>Çerez tercihleri</a>'
 
 
 def loader_js(cfg: dict) -> str:
@@ -152,8 +153,8 @@ def privacy_ads(cfg: dict) -> str:
     basis = e(settings(cfg)["transfer_basis"].strip())
     return ("    <h3 id=\"reklam\">Reklamlar</h3>\n"
             "    <p>Bazı genel rehberlerin sonunda Google AdSense reklamı gösteriyorum. Sağlık, hukuk, çocuk ve öğrenci, "
-            "güvenlik, para ve karşılaştırma rehberlerinde reklam yok. Reklam kodu yalnızca sen \"Reklamlara izin ver\" "
-            "dersen yüklenir; izin vermezsen Google'a hiçbir istek gitmez ve rehberleri reklamsız okursun. Seçimin yalnızca "
+            "güvenlik, para ve karşılaştırma rehberlerinde reklam yok. Reklam kodu yalnızca sen \"Çerezlere izin ver\" "
+            "dersen yüklenir; izin vermezsen Google'a hiçbir istek gitmez ve o sayfada reklam gösterilmez. Seçimin yalnızca "
             "kendi tarayıcında saklanır.</p>\n"
             "    <p>İzin verirsen Google LLC ve bağlı şirketleri reklamı göstermek, aynı reklamın sık gösterilmesini "
             "sınırlamak, gösterimleri raporlamak ve sahte tıklamaları tespit etmek için tarayıcına çerez yerleştirir ve "
@@ -161,7 +162,7 @@ def privacy_ads(cfg: dict) -> str:
             "(başta ABD ve İrlanda) aktarılır. Reklamları kişiselleştirilmemiş olarak istiyorum: Google reklamı sayfanın "
             "içeriğine göre seçer, geçmiş gezinmene göre değil. Çerezler için dayanak açık rızandır (KVKK m.5/1); "
             f"yurt dışına aktarımın dayanağı: {basis}</p>\n"
-            "    <p>İznini sayfanın altındaki \"Reklam tercihleri\" bağlantısından istediğin an geri alabilirsin; geri "
+            "    <p>İznini sayfanın altındaki \"Çerez tercihleri\" bağlantısından istediğin an geri alabilirsin; geri "
             "aldığında reklam kodu bir daha yüklenmez. Google'ın bu verileri nasıl kullandığını "
             "<a href=\"https://policies.google.com/technologies/partner-sites?hl=tr\" rel=\"noopener\">Google'ın "
             "açıklamasında</a> okuyabilirsin.</p>\n")
