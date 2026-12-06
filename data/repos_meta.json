@@ -10,7 +10,7 @@
   "archived": false,
   "fetched_at": "2026-12-06",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-05",
+  "pushed_at": "2026-12-06",
   "stars": "98,2 bin"
  },
  "microsoft/markitdown": {
@@ -18,13 +18,13 @@
   "fetched_at": "2026-12-06",
   "license": "MIT",
   "pushed_at": "2026-12-03",
-  "stars": "199,9 bin"
+  "stars": "200 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
   "fetched_at": "2026-12-06",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-05",
+  "pushed_at": "2026-12-06",
   "stars": "213,2 bin"
  },
  "ollama/ollama": {
@@ -38,7 +38,7 @@
   "archived": false,
   "fetched_at": "2026-12-06",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-05",
+  "pushed_at": "2026-12-06",
   "stars": "160,3 bin"
  },
  "openai/whisper": {
@@ -46,13 +46,13 @@
   "fetched_at": "2026-12-06",
   "license": "MIT",
   "pushed_at": "2026-08-31",
-  "stars": "114,2 bin"
+  "stars": "114,3 bin"
  },
  "paperless-ngx/paperless-ngx": {
   "archived": false,
   "fetched_at": "2026-12-06",
   "license": "GPL-3.0",
-  "pushed_at": "2026-12-05",
+  "pushed_at": "2026-12-06",
   "stars": "49 bin"
  }
 }
