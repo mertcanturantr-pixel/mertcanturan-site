@@ -10,28 +10,28 @@
   "archived": false,
   "fetched_at": "2026-12-07",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-06",
-  "stars": "98,2 bin"
+  "pushed_at": "2026-12-07",
+  "stars": "98,3 bin"
  },
  "microsoft/markitdown": {
   "archived": false,
   "fetched_at": "2026-12-07",
   "license": "MIT",
   "pushed_at": "2026-12-03",
-  "stars": "200,1 bin"
+  "stars": "200,2 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
   "fetched_at": "2026-12-07",
   "license": "NOASSERTION",
   "pushed_at": "2026-12-07",
-  "stars": "213,3 bin"
+  "stars": "213,4 bin"
  },
  "ollama/ollama": {
   "archived": false,
   "fetched_at": "2026-12-07",
   "license": "MIT",
-  "pushed_at": "2026-12-05",
+  "pushed_at": "2026-12-07",
   "stars": "189,4 bin"
  },
  "open-webui/open-webui": {
@@ -52,7 +52,7 @@
   "archived": false,
   "fetched_at": "2026-12-07",
   "license": "GPL-3.0",
-  "pushed_at": "2026-12-06",
+  "pushed_at": "2026-12-07",
   "stars": "49 bin"
  }
 }
