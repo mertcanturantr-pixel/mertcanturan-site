@@ -18,7 +18,7 @@
   "fetched_at": "2026-12-12",
   "license": "MIT",
   "pushed_at": "2026-12-03",
-  "stars": "201 bin"
+  "stars": "201,2 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
@@ -31,15 +31,15 @@
   "archived": false,
   "fetched_at": "2026-12-12",
   "license": "MIT",
-  "pushed_at": "2026-12-11",
-  "stars": "189,9 bin"
+  "pushed_at": "2026-12-12",
+  "stars": "190 bin"
  },
  "open-webui/open-webui": {
   "archived": false,
   "fetched_at": "2026-12-12",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-11",
-  "stars": "160,8 bin"
+  "pushed_at": "2026-12-12",
+  "stars": "160,9 bin"
  },
  "openai/whisper": {
   "archived": false,
