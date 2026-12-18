@@ -4,13 +4,13 @@
   "fetched_at": "2026-12-18",
   "license": "MIT",
   "pushed_at": "2026-12-17",
-  "stars": "69,3 bin"
+  "stars": "69,4 bin"
  },
  "Stirling-Tools/Stirling-PDF": {
   "archived": false,
   "fetched_at": "2026-12-18",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-18",
   "stars": "99,1 bin"
  },
  "microsoft/markitdown": {
@@ -24,21 +24,21 @@
   "archived": false,
   "fetched_at": "2026-12-18",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-18",
   "stars": "214,5 bin"
  },
  "ollama/ollama": {
   "archived": false,
   "fetched_at": "2026-12-18",
   "license": "MIT",
-  "pushed_at": "2026-12-17",
-  "stars": "190,5 bin"
+  "pushed_at": "2026-12-18",
+  "stars": "190,6 bin"
  },
  "open-webui/open-webui": {
   "archived": false,
   "fetched_at": "2026-12-18",
   "license": "NOASSERTION",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-18",
   "stars": "161,4 bin"
  },
  "openai/whisper": {
@@ -52,7 +52,7 @@
   "archived": false,
   "fetched_at": "2026-12-18",
   "license": "GPL-3.0",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-18",
   "stars": "49,4 bin"
  }
 }
