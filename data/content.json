@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T04:58:56+00:00",
+  "generated_at": "2026-12-20T12:15:42+00:00",
   "platforms": {
     "youtube": {
-      "status": "error",
+      "status": "ok",
       "items": [
         {
           "platform": "youtube",
