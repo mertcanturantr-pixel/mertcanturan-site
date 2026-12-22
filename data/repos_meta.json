@@ -18,21 +18,21 @@
   "fetched_at": "2026-12-22",
   "license": "MIT",
   "pushed_at": "2026-12-14",
-  "stars": "203,5 bin"
+  "stars": "203,7 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
   "fetched_at": "2026-12-22",
   "license": "NOASSERTION",
   "pushed_at": "2026-12-22",
-  "stars": "214,9 bin"
+  "stars": "215 bin"
  },
  "ollama/ollama": {
   "archived": false,
   "fetched_at": "2026-12-22",
   "license": "MIT",
   "pushed_at": "2026-12-22",
-  "stars": "191 bin"
+  "stars": "191,1 bin"
  },
  "open-webui/open-webui": {
   "archived": false,
@@ -53,6 +53,6 @@
   "fetched_at": "2026-12-22",
   "license": "GPL-3.0",
   "pushed_at": "2026-12-22",
-  "stars": "49,5 bin"
+  "stars": "49,6 bin"
  }
 }
