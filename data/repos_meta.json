@@ -18,14 +18,14 @@
   "fetched_at": "2026-12-29",
   "license": "MIT",
   "pushed_at": "2026-12-14",
-  "stars": "205,2 bin"
+  "stars": "205,3 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
   "fetched_at": "2026-12-29",
   "license": "NOASSERTION",
   "pushed_at": "2026-12-29",
-  "stars": "215,9 bin"
+  "stars": "216 bin"
  },
  "ollama/ollama": {
   "archived": false,
@@ -46,13 +46,13 @@
   "fetched_at": "2026-12-29",
   "license": "MIT",
   "pushed_at": "2026-08-31",
-  "stars": "116,7 bin"
+  "stars": "116,8 bin"
  },
  "paperless-ngx/paperless-ngx": {
   "archived": false,
   "fetched_at": "2026-12-29",
   "license": "GPL-3.0",
   "pushed_at": "2026-12-29",
-  "stars": "50 bin"
+  "stars": "50,1 bin"
  }
 }
