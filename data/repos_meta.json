@@ -3,7 +3,7 @@
   "archived": false,
   "fetched_at": "2026-12-30",
   "license": "MIT",
-  "pushed_at": "2026-12-24",
+  "pushed_at": "2026-12-30",
   "stars": "69,8 bin"
  },
  "Stirling-Tools/Stirling-PDF": {
@@ -18,14 +18,14 @@
   "fetched_at": "2026-12-30",
   "license": "MIT",
   "pushed_at": "2026-12-14",
-  "stars": "205,4 bin"
+  "stars": "205,6 bin"
  },
  "n8n-io/n8n": {
   "archived": false,
   "fetched_at": "2026-12-30",
   "license": "NOASSERTION",
   "pushed_at": "2026-12-30",
-  "stars": "216 bin"
+  "stars": "216,1 bin"
  },
  "ollama/ollama": {
   "archived": false,
@@ -46,7 +46,7 @@
   "fetched_at": "2026-12-30",
   "license": "MIT",
   "pushed_at": "2026-08-31",
-  "stars": "116,9 bin"
+  "stars": "117 bin"
  },
  "paperless-ngx/paperless-ngx": {
   "archived": false,
